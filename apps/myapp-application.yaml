@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: myapp-gitops
+spec:
+  project: default
+  source:
+    repoURL: 'https://github.com/d3fault33/gitops-app'
+    targetRevision: main
+    path: infrastructure/helm/my-app
+    helm:
+      valueFiles:
+        - values.yaml
+  destination:
+    server: 'https://default.svc'
+    namespace: default
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
